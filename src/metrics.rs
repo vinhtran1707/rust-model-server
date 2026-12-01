@@ -11,6 +11,8 @@ pub struct Metrics {
     pub leads_scored: AtomicU64,
     pub errors: AtomicU64,
     pub unknown_categories: AtomicU64,
+    pub cache_lookups: AtomicU64,
+    pub cache_misses: AtomicU64,
     latency_sum_us: AtomicU64,
     buckets: [AtomicU64; BUCKETS_US.len() + 1],
 }
@@ -49,6 +51,16 @@ impl Metrics {
         out.push_str(&format!(
             "leadserve_unknown_categories_total {}\n",
             self.unknown_categories.load(Relaxed)
+        ));
+        out.push_str("# HELP leadserve_cache_lookups_total Feature cache lookups by lead ID.\n# TYPE leadserve_cache_lookups_total counter\n");
+        out.push_str(&format!(
+            "leadserve_cache_lookups_total {}\n",
+            self.cache_lookups.load(Relaxed)
+        ));
+        out.push_str("# HELP leadserve_cache_misses_total Lead IDs not found in the feature cache.\n# TYPE leadserve_cache_misses_total counter\n");
+        out.push_str(&format!(
+            "leadserve_cache_misses_total {}\n",
+            self.cache_misses.load(Relaxed)
         ));
         out.push_str("# HELP leadserve_model_latency_seconds Time spent scoring inside the model.\n# TYPE leadserve_model_latency_seconds histogram\n");
         let mut cumulative = 0;

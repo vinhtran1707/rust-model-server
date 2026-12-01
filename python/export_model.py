@@ -4,6 +4,7 @@ Outputs (in model/):
   lightgbm_model.json   LightGBM's own JSON dump of the trees
   features.json         feature order, which are categorical, their category lists, display labels
   reference.json        sample leads with Python's probability and SHAP values, for parity tests
+  drift_baseline.json   training distribution of every feature, binned, for PSI drift monitoring
 """
 from __future__ import annotations
 
@@ -72,6 +73,27 @@ def main() -> None:
         "features": FEATURES, "categorical": CATEGORICAL, "categories": cats, "labels": LABELS,
         "trained_through": str(pd.Timestamp(cutoff).date()), "train_rows": int(len(train)),
     }, indent=2))
+
+    # Drift baseline: how each feature was distributed in training, in the same bins the server uses.
+    # Numeric: decile edges; a value falls in bin = number of edges strictly below it. Missing gets the last bin.
+    tr = frame(train)
+    baseline = []
+    for c in FEATURES:
+        if c in CATEGORICAL:
+            codes = tr[c].cat.codes.to_numpy()  # -1 = missing
+            k = len(tr[c].cat.categories)
+            counts = np.bincount(np.where(codes < 0, k, codes), minlength=k + 1)
+            baseline.append({"feature": c, "kind": "categorical", "bins": [str(v) for v in tr[c].cat.categories] + ["(missing)"],
+                             "expected": (counts / counts.sum()).tolist()})
+        else:
+            v = tr[c].to_numpy(dtype=float)
+            ok = v[~np.isnan(v)]
+            edges = np.unique(np.quantile(ok, np.linspace(0.1, 0.9, 9)))
+            idx = np.where(np.isnan(v), len(edges) + 1, np.searchsorted(edges, np.nan_to_num(v), side="left"))
+            counts = np.bincount(idx, minlength=len(edges) + 2)
+            baseline.append({"feature": c, "kind": "numeric", "edges": edges.tolist(),
+                             "expected": (counts / counts.sum()).tolist()})
+    (OUT / "drift_baseline.json").write_text(json.dumps({"rows": int(len(train)), "features": baseline}, indent=1))
 
     # Reference leads: held-out months plus some rows with missing values, so edge cases are tested
     ref = hold.sample(n=min(400, len(hold)), random_state=1)

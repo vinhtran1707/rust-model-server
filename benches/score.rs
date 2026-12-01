@@ -46,13 +46,13 @@ fn bench(c: &mut Criterion) {
     c.bench_function("score_only", |b| {
         b.iter(|| {
             i = (i + 1) % leads.len();
-            black_box(score_one(&model, &leads[i], 0).unwrap())
+            black_box(score_one(&model, &leads[i], 0, None).unwrap())
         })
     });
     c.bench_function("score_with_top3_reasons", |b| {
         b.iter(|| {
             i = (i + 1) % leads.len();
-            black_box(score_one(&model, &leads[i], 3).unwrap())
+            black_box(score_one(&model, &leads[i], 3, None).unwrap())
         })
     });
 }
