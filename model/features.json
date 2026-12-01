@@ -1,0 +1,135 @@
+{
+  "features": [
+    "job",
+    "marital",
+    "education",
+    "credit_default",
+    "housing_loan",
+    "personal_loan",
+    "contact_channel",
+    "call_month",
+    "call_day_of_week",
+    "previous_outcome",
+    "age",
+    "contacts_this_campaign",
+    "days_since_previous_contact",
+    "previous_contacts",
+    "was_previously_contacted",
+    "emp_var_rate",
+    "cons_price_idx",
+    "cons_conf_idx",
+    "euribor_3m",
+    "nr_employed"
+  ],
+  "categorical": [
+    "job",
+    "marital",
+    "education",
+    "credit_default",
+    "housing_loan",
+    "personal_loan",
+    "contact_channel",
+    "call_month",
+    "call_day_of_week",
+    "previous_outcome"
+  ],
+  "categories": {
+    "job": [
+      "admin.",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ],
+    "marital": [
+      "divorced",
+      "married",
+      "single",
+      "unknown"
+    ],
+    "education": [
+      "basic.4y",
+      "basic.6y",
+      "basic.9y",
+      "high.school",
+      "illiterate",
+      "professional.course",
+      "university.degree",
+      "unknown"
+    ],
+    "credit_default": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "housing_loan": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "personal_loan": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "contact_channel": [
+      "cellular",
+      "telephone"
+    ],
+    "call_month": [
+      "apr",
+      "aug",
+      "dec",
+      "jul",
+      "jun",
+      "mar",
+      "may",
+      "nov",
+      "oct",
+      "sep"
+    ],
+    "call_day_of_week": [
+      "fri",
+      "mon",
+      "thu",
+      "tue",
+      "wed"
+    ],
+    "previous_outcome": [
+      "failure",
+      "nonexistent",
+      "success"
+    ]
+  },
+  "labels": {
+    "job": "Job",
+    "marital": "Marital status",
+    "education": "Education",
+    "credit_default": "Credit default",
+    "housing_loan": "Housing loan",
+    "personal_loan": "Personal loan",
+    "contact_channel": "Contact channel",
+    "call_month": "Call month",
+    "call_day_of_week": "Call day",
+    "previous_outcome": "Previous campaign outcome",
+    "age": "Age",
+    "contacts_this_campaign": "Contacts this campaign",
+    "days_since_previous_contact": "Days since last contact",
+    "previous_contacts": "Previous contacts",
+    "was_previously_contacted": "Contacted before",
+    "emp_var_rate": "Employment variation rate",
+    "cons_price_idx": "Consumer price index",
+    "cons_conf_idx": "Consumer confidence",
+    "euribor_3m": "3-month Euribor rate",
+    "nr_employed": "Employment level"
+  },
+  "trained_through": "2010-10-01",
+  "train_rows": 40844
+}
