@@ -82,7 +82,9 @@ A real response for that held-out lead (impacts are in log-odds):
     {"feature": "call_month", "label": "Call month", "value": "oct", "impact": 0.676, "direction": "raises"},
     {"feature": "contact_channel", "label": "Contact channel", "value": "telephone", "impact": -0.615, "direction": "lowers"}
   ],
-  "model_latency_us": 760
+  "model_latency_us": 760,
+  "request_id": "1a2336529a7-000000",
+  "model_version": "f0009946fb05"
 }
 ```
 
